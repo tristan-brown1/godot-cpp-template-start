@@ -1,4 +1,4 @@
-#include "summator.h"
+#include "Summator.h"
 #include <godot_cpp/core/class_db.hpp>
 
 void Summator::_bind_methods()

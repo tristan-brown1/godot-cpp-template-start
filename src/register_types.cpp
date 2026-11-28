@@ -7,6 +7,7 @@
 #include "summator.h"
 
 #include "example_class.h"
+#include "traffic_light.h"
 
 using namespace godot;
 
@@ -16,6 +17,7 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 		return;
 	}
 	GDREGISTER_CLASS(Summator);
+	GDREGISTER_CLASS(TrafficLight);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {
