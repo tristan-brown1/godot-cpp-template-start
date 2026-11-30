@@ -6,6 +6,12 @@
 
 using namespace godot;
 
+enum TrafficLightType {
+    TRAFFIC_LIGHT_STOP,
+    TRAFFIC_LIGHT_CAUTION,
+    TRAFFIC_LIGHT_GO
+};
+
 class TrafficLight : public Control {
     GDCLASS(TrafficLight, Control);
 
@@ -15,8 +21,13 @@ class TrafficLight : public Control {
     Ref<Texture2D> caution_texture;
     Ref<Texture2D> go_texture;
 
+    TrafficLightType light_type;
+
+
 protected:
 static void _bind_methods();
+
+void _notification(int p_what);
 
 public:
     TrafficLight();
@@ -29,4 +40,13 @@ public:
     Ref<Texture2D> get_caution_texture() const;
     Ref<Texture2D> get_go_texture() const;
 
+    void set_light_type(TrafficLightType p_light_type);
+    TrafficLightType get_light_type() const;
+
+    void show_next_light();
+
+    GDVIRTUAL1RC(int, _get_next_light, int);
+
 };
+
+VARIANT_ENUM_CAST(TrafficLightType);
