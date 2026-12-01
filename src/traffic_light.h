@@ -3,6 +3,7 @@
 #include <godot_cpp/classes/control.hpp>
 #include <godot_cpp/classes/texture_rect.hpp>
 #include <godot_cpp/classes/texture2d.hpp>
+#include <godot_cpp/core/gdvirtual.gen.inc>
 
 using namespace godot;
 
@@ -11,6 +12,8 @@ enum TrafficLightType {
     TRAFFIC_LIGHT_CAUTION,
     TRAFFIC_LIGHT_GO
 };
+
+VARIANT_ENUM_CAST(TrafficLightType);
 
 class TrafficLight : public Control {
     GDCLASS(TrafficLight, Control);
@@ -43,10 +46,9 @@ public:
     void set_light_type(TrafficLightType p_light_type);
     TrafficLightType get_light_type() const;
 
-    void show_next_light();
+    virtual void show_next_light();
 
-    GDVIRTUAL1RC(int, _get_next_light, int);
+    GDVIRTUAL1RC(TrafficLightType, _get_next_light, TrafficLightType);
 
 };
 
-VARIANT_ENUM_CAST(TrafficLightType);
